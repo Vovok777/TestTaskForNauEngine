@@ -1,0 +1,15 @@
+#pragma once
+#include "Component.h"
+#include "vectormath.hpp"
+class TransformComponent : public Component {
+ public:
+  Vector3 position;
+  Quat rotation;  // кватерион описывает вращение объекта
+  Vector3 scale;
+  TransformComponent()
+      : position(Vector3(0, 0, 0)),
+        rotation(Quat(0, 0, 0, 1)),
+        scale(Vector3(1, 1, 1)) {}
+  TransformComponent(const Vector3& pos, const Quat& rot, const Vector3& sc)
+      : position(pos), rotation(rot), scale(sc) {}
+};
