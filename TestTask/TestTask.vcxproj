@@ -132,6 +132,7 @@
     <ClInclude Include="Components\HealthComponent.h" />
     <ClInclude Include="Components\TransformComponent.h" />
     <ClInclude Include="Entity\Entity.h" />
+    <ClInclude Include="Scene\Scene.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

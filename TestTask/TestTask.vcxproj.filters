@@ -19,6 +19,9 @@
     <Filter Include="Исходные файлы\Components">
       <UniqueIdentifier>{58ba522c-a1ef-4355-bc7b-44814b80c008}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\Scene">
+      <UniqueIdentifier>{7304422d-e09c-4bd9-8ffa-d401b6653e19}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TestTask.cpp">
@@ -37,6 +40,9 @@
     </ClInclude>
     <ClInclude Include="Components\HealthComponent.h">
       <Filter>Исходные файлы\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\Scene.h">
+      <Filter>Исходные файлы\Scene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
