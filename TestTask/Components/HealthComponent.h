@@ -2,7 +2,7 @@
 #include <algorithm>
 
 #include "Component.h"
-class HealthComponent {
+class HealthComponent : public Component {
  public:
   float current_hp;
   float max_hp;
