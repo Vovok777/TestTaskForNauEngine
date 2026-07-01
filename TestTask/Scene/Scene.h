@@ -8,7 +8,7 @@
 
 #include "../Components/Component.h"
 #include "../Entity/Entity.h"
-
+#include "../Systems/MovementSystem.h"
 class Scene {
  private:
   std::uint32_t next_entity_id = 0;
@@ -20,6 +20,9 @@ class Scene {
   std::vector<Entity> entities;
 
  public:
+  void update(float dt) {
+    MovementSystem::moving(entities, components, Vector3(0, 2, 0), dt);
+  }
   Entity addEntity() {
     Entity entity(next_entity_id);
     entities.push_back(entity);

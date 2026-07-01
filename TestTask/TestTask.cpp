@@ -9,4 +9,6 @@ int main() {
   scene.addComponentToEntity<TransformComponent>(
       entity_1, Vector3(1, 0, 1), Quat(0, 0, 0, 1), Vector3(1, 1, 1));
   print(scene.getComponent<TransformComponent>(entity_1)->position);
+  scene.update(4);
+  print(scene.getComponent<TransformComponent>(entity_1)->position);
 }

@@ -22,6 +22,9 @@
     <Filter Include="Исходные файлы\Scene">
       <UniqueIdentifier>{7304422d-e09c-4bd9-8ffa-d401b6653e19}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\Systems">
+      <UniqueIdentifier>{b8a1b1f5-fc90-4249-92cf-0adf379575db}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TestTask.cpp">
@@ -43,6 +46,9 @@
     </ClInclude>
     <ClInclude Include="Scene\Scene.h">
       <Filter>Исходные файлы\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Systems\MovementSystem.h">
+      <Filter>Исходные файлы\Systems</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
