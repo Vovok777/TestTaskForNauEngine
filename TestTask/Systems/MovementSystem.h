@@ -32,5 +32,7 @@ class MovementSystem {
           static_cast<TransformComponent*>(transform_it->second.get());
       transform->position += vector_to_move * dt;
     }
-  }
+  }  // статический метод тут выбран, чтобы можно было вызывать функцию без
+     // создания объекта. это же просто система - обработка данных в соответсвии
+     // с определенной функцией. ничего не хранит, только обрабатывает.
 };

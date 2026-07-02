@@ -21,7 +21,7 @@ class Scene {
 
  public:
   void update(float dt) {
-    MovementSystem::moving(entities, components, Vector3(0, 2, 0), dt);
+    MovementSystem::moving(entities, components, Vector3(1, 2, 3), dt);
   }
   Entity addEntity() {
     Entity entity(next_entity_id);
