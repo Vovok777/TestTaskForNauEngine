@@ -9,7 +9,7 @@ int main() {
   Entity entity_2 = scene.addEntity();
   Entity entity_3 = scene.addEntity();
   scene.addComponentToEntity<TransformComponent>(
-      entity_1, Vector3(1, 0, 1), Quat(0, 0, 0, 1), Vector3(1, 1, 1));
+      entity_1, Vector3(1, 0, 7), Quat(0, 0, 0, 1), Vector3(1, 1, 1));
   scene.addComponentToEntity<TransformComponent>(
       entity_2, Vector3(1, 10, 1), Quat(0, 0, 0, 1), Vector3(1, 1, 1));
   scene.addComponentToEntity<TransformComponent>(entity_3);
@@ -24,4 +24,8 @@ int main() {
   print(scene.getComponent<TransformComponent>(entity_1)->position);
   print(scene.getComponent<TransformComponent>(entity_2)->position);
   print(scene.getComponent<TransformComponent>(entity_3)->position);
+  std::cout << "enter any number or letter (better number:))";
+  int a;
+  std::cin >> a;  // простое и банальное решение, чтобы после сборки, и после
+                  // запуска exe файла консоль мгновенно не закрывалась
 }
