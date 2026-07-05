@@ -1,14 +1,11 @@
 #pragma once
+#include <Systems/MovementSystem.hpp>
 #include <algorithm>
 #include <cstdint>
 #include <memory>
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
-
-#include "../Components/Component.h"
-#include "../Entity/Entity.h"
-#include "../Systems/MovementSystem.h"
 class Scene {
  private:
   std::uint32_t next_entity_id = 0;

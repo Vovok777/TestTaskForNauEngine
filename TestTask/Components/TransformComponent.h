@@ -1,6 +1,8 @@
 #pragma once
-#include "Component.h"
-#include "vectormath.hpp"
+#include <Components/Component.h>
+
+#include <vectormath.hpp>
+
 class TransformComponent : public Component {
  public:
   Vector3 position;

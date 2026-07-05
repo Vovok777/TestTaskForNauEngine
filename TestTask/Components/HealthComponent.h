@@ -1,7 +1,7 @@
 #pragma once
-#include <algorithm>
+#include <Components/Component.h>
 
-#include "Component.h"
+#include <algorithm>
 class HealthComponent : public Component {
  public:
   float current_hp;

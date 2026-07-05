@@ -1,13 +1,13 @@
 #pragma once
+#include <Components/TransformComponent.h>
+#include <Entity/Entity.h>
+
 #include <algorithm>
 #include <cstdint>
 #include <memory>
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
-
-#include "../Components/TransformComponent.h"
-#include "../Entity/Entity.h"
 class MovementSystem {
  public:
   static void moving(

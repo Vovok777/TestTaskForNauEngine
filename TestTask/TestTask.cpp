@@ -1,7 +1,7 @@
-﻿#include <iostream>
+﻿#include <Components/TransformComponent.h>
 
-#include "../TestTask/Components/TransformComponent.h"
-#include "../TestTask/Scene/Scene.h"
+#include <Scene/Scene.hpp>
+#include <iostream>
 int main() {
   Scene scene;
 
