@@ -20,4 +20,5 @@ class TransformComponent : public Component {
 void print(Vector3& v) {
   std::cout << "(" << v.getX() << ", " << v.getY() << ", " << v.getZ() << ")"
             << std::endl;
-}
+}  // в vectormath такая есть, но она только для debug, а Ubuntu вообще её не
+   // видит при сборке. поэтому я написал свою

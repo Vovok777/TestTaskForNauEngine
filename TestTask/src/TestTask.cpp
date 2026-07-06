@@ -21,6 +21,7 @@ int main() {
   print(scene.getComponent<TransformComponent>(entity_1)->position);
   print(scene.getComponent<TransformComponent>(entity_2)->position);
   print(scene.getComponent<TransformComponent>(entity_3)->position);
+  std::cout << std::endl;
   for (size_t i = 0; i < 4; i++) {
     scene.update(0.5);
   }
@@ -28,7 +29,7 @@ int main() {
   print(scene.getComponent<TransformComponent>(entity_1)->position);
   print(scene.getComponent<TransformComponent>(entity_2)->position);
   print(scene.getComponent<TransformComponent>(entity_3)->position);
-
+  std::cout << std::endl;
   /////////// lua часть
 
   TransformComponent* transform =
@@ -47,10 +48,12 @@ int main() {
     )");
 
   /////////// lua часть
+  std::cout << std::endl;
   std::cout << "After lua. Entity_1 has changed" << std::endl;
   print(scene.getComponent<TransformComponent>(entity_1)->position);
   print(scene.getComponent<TransformComponent>(entity_2)->position);
   print(scene.getComponent<TransformComponent>(entity_3)->position);
+  std::cout << std::endl;
   std::cout << "enter any number or letter (better number:))";
   int a;
   std::cin >> a;  // простое и банальное решение, чтобы после сборки, и после
