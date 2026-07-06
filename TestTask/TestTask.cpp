@@ -2,7 +2,11 @@
 
 #include <Scene/Scene.hpp>
 #include <iostream>
+#include <sol/sol.hpp>
 int main() {
+  sol::state lua;
+  lua.open_libraries(sol::lib::base);
+
   Scene scene;
 
   Entity entity_1 = scene.addEntity();
@@ -20,7 +24,30 @@ int main() {
   for (size_t i = 0; i < 4; i++) {
     scene.update(0.5);
   }
-  std::cout << "After" << std::endl;
+  std::cout << "After update, but before lua" << std::endl;
+  print(scene.getComponent<TransformComponent>(entity_1)->position);
+  print(scene.getComponent<TransformComponent>(entity_2)->position);
+  print(scene.getComponent<TransformComponent>(entity_3)->position);
+
+  /////////// lua часть
+
+  TransformComponent* transform =
+      scene.getComponent<TransformComponent>(entity_1);
+  lua.set_function("get_position", [transform]() {
+    return std::make_tuple(float(transform->position.getX()),
+                           float(transform->position.getY()),
+                           float(transform->position.getZ()));
+  });
+  lua.set_function("set_position", [transform](float x, float y, float z) {
+    transform->position = Vector3(x, y, z);
+  });
+  lua.script(R"(
+        x, y, z = get_position()
+        set_position(x + 5, y + 5, z + 5)
+    )");
+
+  /////////// lua часть
+  std::cout << "After lua. Entity_1 has changed" << std::endl;
   print(scene.getComponent<TransformComponent>(entity_1)->position);
   print(scene.getComponent<TransformComponent>(entity_2)->position);
   print(scene.getComponent<TransformComponent>(entity_3)->position);

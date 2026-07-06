@@ -19,7 +19,7 @@ class MovementSystem {
       const Vector3& vector_to_move, float dt) {
     std::type_index transformType = std::type_index(typeid(TransformComponent));
     for (const Entity& entity : entities) {
-      const auto& entity_it = components.find(entity.id);
+      const auto& entity_it = components.find(entity.getId());
       if (entity_it == components.end()) {
         continue;
       }

@@ -1,71 +1,79 @@
 ﻿cmake_minimum_required(VERSION 3.8)
 project(TestTask)
 
-# Политики для MSVC
 if (POLICY CMP0141)
     cmake_policy(SET CMP0141 NEW)
-    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+        "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,\
+$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,\
+$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-# --- Подключаем FetchContent для скачивания библиотек ---
 include(FetchContent)
 
-# Lua
-
-# sol2
-
-
 # vectormath
+
 FetchContent_Declare(
     vectormath
     GIT_REPOSITORY https://github.com/glampert/vectormath.git
     GIT_TAG master
     GIT_SHALLOW TRUE
 )
-FetchContent_GetProperties(vectormath)
-if(NOT vectormath_POPULATED)
-    FetchContent_Populate(vectormath)
-    add_library(vectormath INTERFACE)
-    target_include_directories(vectormath INTERFACE "${vectormath_SOURCE_DIR}")
-    target_compile_features(vectormath INTERFACE cxx_std_11)
-endif()
 
-# Находим все .cpp файлы
+FetchContent_MakeAvailable(vectormath)
+
+add_library(vectormath INTERFACE)
+target_include_directories(vectormath INTERFACE "${vectormath_SOURCE_DIR}")
+
+# Lua
+
+FetchContent_Declare(
+    lua
+    GIT_REPOSITORY https://github.com/walterschell/Lua.git
+    GIT_TAG master
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(lua)
+
+# sol2
+
+FetchContent_Declare(
+    sol2
+    GIT_REPOSITORY https://github.com/ThePhD/sol2.git
+    GIT_TAG v3.3.1
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(sol2)
+
+# Sources
+
 file(GLOB_RECURSE SOURCES "*.cpp")
+list(FILTER SOURCES EXCLUDE REGEX ".*/build/.*")
+list(FILTER SOURCES EXCLUDE REGEX ".*/_deps/.*")
 
-# Исключаем все, что в папке build
-list(FILTER SOURCES EXCLUDE REGEX ".*build/.*")
-
-# Исключаем все, что в папке _deps (зависимости)
-list(FILTER SOURCES EXCLUDE REGEX ".*_deps/.*")
-
-# Также исключаем все, что начинается с TestTask (если есть дубли)
-# list(FILTER SOURCES EXCLUDE REGEX ".*TestTask.*\\.cpp")
-
-# Находим .h файлы
 file(GLOB_RECURSE HEADERS "*.h")
-list(FILTER HEADERS EXCLUDE REGEX ".*build/.*")
-list(FILTER HEADERS EXCLUDE REGEX ".*_deps/.*")
+list(FILTER HEADERS EXCLUDE REGEX ".*/build/.*")
+list(FILTER HEADERS EXCLUDE REGEX ".*/_deps/.*")
 
-# Создаём исполняемый файл
-add_executable(TestTask ${SOURCES} ${HEADERS})
+# Executable
 
-# --- Пути для поиска заголовков ---
-# Автоматически добавляем ВСЕ папки, где есть .h файлы
+add_executable(TestTask
+    ${SOURCES}
+    ${HEADERS}
+)
+
 target_include_directories(TestTask
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
-        ${vectormath_SOURCE_DIR}
 )
 
-# --- Стандарт C++ ---
-set_target_properties(TestTask PROPERTIES
-    CXX_STANDARD 20
-    CXX_STANDARD_REQUIRED ON
-)
+target_compile_features(TestTask PRIVATE cxx_std_20)
 
-# --- Линковка библиотек ---
 target_link_libraries(TestTask
     PRIVATE
         vectormath
+        lua_static
+        sol2
 )

@@ -28,8 +28,8 @@ class Scene {
   }
 
   void removeEntity(const Entity& entity) {
-    if (components.find(entity.id) != components.end()) {
-      components.erase(entity.id);
+    if (components.find(entity.getId()) != components.end()) {
+      components.erase(entity.getId());
     }
     auto it = std::find(entities.begin(), entities.end(), entity);
     if (it != entities.end()) {
@@ -47,7 +47,7 @@ class Scene {
     if (std::find(entities.begin(), entities.end(), entity) == entities.end()) {
       return;
     }
-    auto& component_map = components[entity.id];
+    auto& component_map = components[entity.getId()];
     // получили контейнер для id сущности и заполняем его:
     std::unique_ptr<T> ptr = std::make_unique<T>(std::forward<Args>(args)...);
     component_map[std::type_index(typeid(T))] = std::move(ptr);
@@ -56,7 +56,7 @@ class Scene {
   T* getComponent(const Entity& entity) {
     static_assert(std::is_base_of_v<Component, T>,
                   "T must derive from Component");
-    auto entity_it = components.find(entity.id);
+    auto entity_it = components.find(entity.getId());
     if (entity_it == components.end()) {
       return nullptr;
     }  // может у сущности нет компонентов и её нет в этом map
