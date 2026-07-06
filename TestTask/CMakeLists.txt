@@ -49,13 +49,8 @@ FetchContent_MakeAvailable(sol2)
 
 # Sources
 
-file(GLOB_RECURSE SOURCES "*.cpp")
-list(FILTER SOURCES EXCLUDE REGEX ".*/build/.*")
-list(FILTER SOURCES EXCLUDE REGEX ".*/_deps/.*")
-
-file(GLOB_RECURSE HEADERS "*.h")
-list(FILTER HEADERS EXCLUDE REGEX ".*/build/.*")
-list(FILTER HEADERS EXCLUDE REGEX ".*/_deps/.*")
+file(GLOB_RECURSE SOURCES "src/*.cpp")
+file(GLOB_RECURSE HEADERS "src/*.h")
 
 # Executable
 
@@ -66,7 +61,7 @@ add_executable(TestTask
 
 target_include_directories(TestTask
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}
+         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 target_compile_features(TestTask PRIVATE cxx_std_20)
