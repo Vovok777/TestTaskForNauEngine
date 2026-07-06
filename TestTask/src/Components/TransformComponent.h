@@ -1,6 +1,7 @@
 #pragma once
 #include <Components/Component.h>
 
+#include <iostream>
 #include <vectormath.hpp>
 
 class TransformComponent : public Component {
@@ -15,3 +16,8 @@ class TransformComponent : public Component {
   TransformComponent(const Vector3& pos, const Quat& rot, const Vector3& sc)
       : position(pos), rotation(rot), scale(sc) {}
 };
+
+void print(Vector3& v) {
+  std::cout << "(" << v.getX() << ", " << v.getY() << ", " << v.getZ() << ")"
+            << std::endl;
+}
